@@ -1,0 +1,70 @@
+asyncssh @ file:///home/conda/feedstock_root/build_artifacts/asyncssh_1624508169149/work
+Bottleneck @ file:///C:/b/abs_816hr2khp1/croot/bottleneck_1731058648110/work
+brotlicffi @ file:///C:/miniconda3/conda-bld/brotlicffi_1761745218276/work
+certifi @ file:///C:/miniconda3/conda-bld/certifi_1759786080784/work/certifi
+cffi @ file:///C:/miniconda3/conda-bld/cffi_1760098049787/work
+charset-normalizer @ file:///C:/miniconda3/conda-bld/charset-normalizer_1761744977248/work
+click==8.0.2
+cloudpickle==3.1.2
+colorama==0.4.6
+cryptography @ file:///C:/b/abs_f4do8t8jfs/croot/cryptography_1694444424531/work
+cycler @ file:///tmp/build/80754af9/cycler_1637851556182/work
+dask==2021.5.1
+distributed==2021.5.1
+docker==4.4.4
+durations==0.3.3
+fonttools @ file:///C:/miniconda3/conda-bld/fonttools_1759754888248/work
+fsspec==2025.10.0
+idna @ file:///C:/miniconda3/conda-bld/idna_1761912043328/work
+Jinja2 @ file:///opt/conda/conda-bld/jinja2_1647436528585/work
+joblib @ file:///C:/miniconda3/conda-bld/joblib_1757926369325/work
+kiwisolver @ file:///C:/b/abs_88mdhvtahm/croot/kiwisolver_1672387921783/work
+locket==1.0.0
+MarkupSafe @ file:///C:/b/abs_a0ma7ge0jc/croot/markupsafe_1738584052792/work
+matplotlib @ file:///C:/b/abs_ae02atcfur/croot/matplotlib-suite_1667356722968/work
+mkl-service==2.4.0
+mkl_fft @ file:///C:/Users/dev-admin/mkl/mkl_fft_1730823082242/work
+mkl_random @ file:///C:/Users/dev-admin/mkl/mkl_random_1730822522280/work
+more-itertools==7.2.0
+msgpack==1.1.2
+numexpr @ file:///C:/b/abs_5fucrty5dc/croot/numexpr_1696515448831/work
+numpy @ file:///C:/b/abs_dais_85b0_/croot/numpy_and_numpy_base_1715092429136/work
+numpyencoder==0.3.2
+packaging @ file:///C:/miniconda3/conda-bld/packaging_1761049155343/work
+pandas @ file:///C:/b/abs_b9kefbuby2/croot/pandas_1677835593760/work
+partd==1.4.2
+patsy @ file:///C:/b/abs_f9h0eiedk0/croot/patsy_1738159949276/work
+pillow @ file:///C:/b/abs_b06nvnir5m/croot/pillow_1752524543576/work
+ply==3.11
+portion==2.4.1
+prts==1.0.0.3
+psutil @ file:///C:/miniconda3/conda-bld/psutil_1761896537423/work
+pyarrow==12.0.1
+pycparser @ file:///C:/miniconda3/conda-bld/pycparser_1757496061107/work
+pyparsing @ file:///C:/b/abs_40z8gyj9wi/croot/pyparsing_1731445739241/work
+pypiwin32==223
+PyQt5==5.15.10
+PyQt5_sip @ file:///C:/b/abs_d1i1jr9fgt/croot/pyqt-split_1736540551157/work/pyqt_sip
+PySocks @ file:///C:/miniconda3/conda-bld/pysocks_1761753077861/work
+python-dateutil @ file:///C:/b/abs_3au_koqnbs/croot/python-dateutil_1716495777160/work
+pytz @ file:///C:/b/abs_f8wdzeix0n/croot/pytz_1752135878094/work
+pywin32==227
+PyYAML==6.0.3
+requests @ file:///C:/b/abs_474vaa3x9e/croot/requests_1707355619957/work
+scikit-learn @ file:///C:/b/abs_0dwalqot3o/croot/scikit-learn_1737988780693/work/dist/scikit_learn-1.6.1-cp39-cp39-win_amd64.whl#sha256=5d1fd0a91f9c244e66bf5bcca98333fb0af3ed1fea525b6d0398fc53eb9dc17f
+scipy==1.11.4
+sip @ file:///C:/b/abs_b6twfwtueg/croot/sip_1736544693649/work
+six @ file:///C:/b/abs_149wuyuo1o/croot/six_1744271521515/work
+sortedcontainers==2.4.0
+statsmodels==0.12.2
+tblib==3.2.2
+threadpoolctl @ file:///C:/b/abs_def0dwqlft/croot/threadpoolctl_1719407816649/work
+-e git+https://github.com/MAbbasRafiq/ESA-anomaly-detection-benchmark.git@4c6fe0bf922488e5a52692c708cfca2862a2a2da#egg=TimeEval
+tomli @ file:///C:/b/abs_88e598m6o8/croot/tomli_1753774604115/work
+toolz==1.1.0
+tornado @ file:///C:/b/abs_7dzpc171lf/croot/tornado_1748956950306/work
+tqdm @ file:///tmp/build/80754af9/tqdm_1607369919789/work
+urllib3==1.26.18
+websocket-client==1.9.0
+win_inet_pton @ file:///C:/miniconda3/conda-bld/win_inet_pton_1761746274727/work
+zict==3.0.0
