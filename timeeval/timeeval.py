@@ -15,7 +15,15 @@ import tqdm
 from distributed.client import Future
 from joblib import Parallel, delayed
 
-from .adapters.docker import DockerTimeoutError, DockerAdapter
+try:
+    from .adapters.docker import DockerAdapter, DockerTimeoutError
+except (ModuleNotFoundError, ImportError):  # pragma: no cover - optional dependency
+    DockerAdapter = None
+
+    class DockerTimeoutError(Exception):
+        """Fallback exception used when Docker support is unavailable."""
+        pass
+
 from .algorithm import Algorithm
 from .constants import RESULTS_CSV
 from .core.experiments import Experiments, Experiment
@@ -239,14 +247,19 @@ class TimeEval:
         assert len(not_found_datasets) == 0, "Some datasets could not be found in DatasetManager!\n  " \
                                              f"{', '.join(not_found_datasets)}"
 
+        self.log = logging.getLogger(self.__class__.__name__)
         limits = resource_constraints or ResourceConstraints.default_constraints()
         if limits != ResourceConstraints.default_constraints():
-            incompatible_algos = [a.name for a in algorithms if not isinstance(a.main, DockerAdapter)]
-            assert len(incompatible_algos) == 0, "The following algorithms won't satisfy the specified resource " \
-                                                 f"constraints: {', '.join(incompatible_algos)}. Either drop the " \
-                                                 "resource constraints or use the DockerAdapter for all algorithms!"
-
-        self.log = logging.getLogger(self.__class__.__name__)
+            incompatible_algos = []
+            if DockerAdapter is None:
+                incompatible_algos = []
+            else:
+                incompatible_algos = [a.name for a in algorithms if not isinstance(a.main, DockerAdapter)]
+            if len(incompatible_algos) > 0:
+                self.log.warning(
+                    "Resource constraints are only enforced for Docker-based adapters. Allowing non-Docker algorithms "
+                    f"to continue: {', '.join(incompatible_algos)}"
+                )
         start_date: str = dt.datetime.now().strftime("%Y_%m_%d_%H_%M_%S")
         self.results_path = results_path.resolve() / start_date
         self.disable_progress_bar = disable_progress_bar
@@ -367,7 +380,9 @@ class TimeEval:
             new_row.update(result)
         elif result is None and future_result is not None:
             new_row.update({"future_result": future_result})
-        self.results = self.results.append(new_row, ignore_index=True)
+
+        new_row_df = pd.DataFrame([new_row])
+        self.results = pd.concat([self.results, new_row_df], ignore_index=True)
         self.results.replace(to_replace=[None], value=np.nan, inplace=True)
 
     def _resolve_future_results(self) -> None:

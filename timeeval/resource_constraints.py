@@ -2,7 +2,13 @@ from dataclasses import dataclass
 from typing import Optional, Tuple
 
 import psutil
-from durations import Duration
+
+try:
+    from durations import Duration
+except ImportError:  # pragma: no cover - optional dependency
+    class Duration(str):
+        def __new__(cls, value):
+            return str.__new__(cls, value)
 
 MB = 1024 ** 2
 """:math:`1 MB = 2^{20} \\text{Bytes}`

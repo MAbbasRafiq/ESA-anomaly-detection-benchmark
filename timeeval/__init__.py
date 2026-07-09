@@ -21,8 +21,46 @@ Use the built-in ``help`` function to view a function's or class' docstring::
 from ._version import __version__
 from .algorithm import Algorithm
 from .data_types import AlgorithmParameter, TrainingType, InputDimensionality
-from .datasets import Datasets, DatasetManager, MultiDatasetManager
-from .metrics import MultiChannelMetric, Metric, DefaultMetrics
-from .remote_configuration import RemoteConfiguration
 from .resource_constraints import ResourceConstraints
-from .timeeval import TimeEval, Status
+
+__all__ = [
+    "__version__",
+    "Algorithm",
+    "AlgorithmParameter",
+    "TrainingType",
+    "InputDimensionality",
+    "Datasets",
+    "DatasetManager",
+    "MultiDatasetManager",
+    "MultiChannelMetric",
+    "Metric",
+    "DefaultMetrics",
+    "RemoteConfiguration",
+    "ResourceConstraints",
+    "TimeEval",
+    "Status",
+]
+
+
+def __getattr__(name: str):
+    if name in {"Datasets", "DatasetManager", "MultiDatasetManager"}:
+        from .datasets import Datasets, DatasetManager, MultiDatasetManager
+        return {
+            "Datasets": Datasets,
+            "DatasetManager": DatasetManager,
+            "MultiDatasetManager": MultiDatasetManager,
+        }[name]
+    if name in {"MultiChannelMetric", "Metric", "DefaultMetrics"}:
+        from .metrics import MultiChannelMetric, Metric, DefaultMetrics
+        return {
+            "MultiChannelMetric": MultiChannelMetric,
+            "Metric": Metric,
+            "DefaultMetrics": DefaultMetrics,
+        }[name]
+    if name == "RemoteConfiguration":
+        from .remote_configuration import RemoteConfiguration
+        return RemoteConfiguration
+    if name in {"TimeEval", "Status"}:
+        from .timeeval import TimeEval, Status
+        return {"TimeEval": TimeEval, "Status": Status}[name]
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
